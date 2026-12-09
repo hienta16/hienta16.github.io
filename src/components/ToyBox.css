@@ -132,11 +132,25 @@
   color: var(--ink-2);
 }
 
-/* The cat */
+/* The cat: a scene-sized layer (it carries the box-floor clip in scene coordinates), then x, then y + scale.
+   Transforms only, so every move is composited and x and y keep their own timing. */
+.scene__catlayer {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
 .scene__cat {
   position: absolute;
-  transition: left 720ms var(--ease-in-out), top 420ms var(--ease-out), width 420ms var(--ease-out);
-  pointer-events: none;
+  left: 0;
+  top: 0;
+  transition: transform 720ms var(--ease-in-out);
+  will-change: transform;
+}
+.scene__cat-y {
+  position: relative;
+  transform-origin: 50% 0;
+  transition: transform 420ms var(--ease-out);
+  will-change: transform;
 }
 .scene__cat .tortie {
   width: 100%;
@@ -266,7 +280,7 @@
 .wand {
   position: absolute;
   top: 0;
-  z-index: 6;
+  z-index: 2000;
   pointer-events: none;
 }
 .wand__swing {
@@ -295,7 +309,7 @@
 /* A ripple where you tapped */
 .scene__ping {
   position: absolute;
-  z-index: 8;
+  z-index: 2001;
   width: 44px;
   height: 44px;
   margin: -22px 0 0 -22px;
@@ -318,7 +332,7 @@
 /* The yarn cursor */
 .scene__cursor {
   position: absolute;
-  z-index: 9;
+  z-index: 2002;
   left: -22px;
   top: -22px;
   width: 44px;
@@ -493,6 +507,7 @@
 }
 @media (prefers-reduced-motion: reduce) {
   .scene__cat,
+  .scene__cat-y,
   .scene__toy,
   .scene__spin {
     transition: none;

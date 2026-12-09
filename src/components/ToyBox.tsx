@@ -181,7 +181,8 @@ interface CatState {
   x: number
   mood: CatMood
   act: '' | 'trot' | 'jump'
-  inBox: '' | 'hide' | 'peek' | 'up'
+  /** in the box: 'out' perches on the rim (all of her above it), then 'up', 'peek', 'hide' sink deeper */
+  inBox: '' | 'out' | 'hide' | 'peek' | 'up'
   look: Pos | null
   curious: number
   zz: boolean
@@ -197,11 +198,17 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
   const onScreen = useOnScreen(ref)
   const fine = useMediaQuery('(hover: hover) and (pointer: fine)')
   const narrow = useMediaQuery('(max-width: 759px)')
-  const [size, setSize] = useState({ w: 800, h: 500 })
+  // null until measured: the cat and toys are only drawn at their real size, so nothing slides in from a guess
+  const [measured, setSize] = useState<{ w: number; h: number } | null>(null)
+  const size = measured ?? { w: 800, h: 500 }
   const [focusId, setFocusId] = useState<string | null>(null)
   const [cat, setCat] = useState<CatState>({ x: HOME, mood: 'idle', act: '', inBox: '', look: null, curious: 0.4, zz: false })
   const [roll, setRoll] = useState<Record<string, { dx: number; spin: number }>>({})
+  const rollRef = useRef(roll)
+  rollRef.current = roll
   const [pounce, setPounce] = useState<Pos | null>(null)
+  const tapTimers = useRef<number[]>([])
+  const tapped = useRef(false)
   const pointerGaze = useGaze(catRef, { active: onScreen && !cat.look, reduced })
 
   // a new toy takes the cat's attention; a toy that disappears releases it
@@ -211,10 +218,18 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
   useLayoutEffect(() => {
     const el = ref.current
     if (!el) return
-    const ro = new ResizeObserver(() => setSize({ w: el.clientWidth, h: el.clientHeight }))
+    const measure = () => setSize({ w: el.clientWidth, h: el.clientHeight })
+    measure()
+    const ro = new ResizeObserver(measure)
     ro.observe(el)
     return () => ro.disconnect()
   }, [])
+
+  const clearTaps = () => {
+    tapTimers.current.forEach((id) => window.clearTimeout(id))
+    tapTimers.current = []
+  }
+  useEffect(() => clearTaps, [])
 
   const catW = size.w * (narrow ? 0.34 : 0.25)
   const catH = catW * (380 / 320)
@@ -229,7 +244,8 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
     const clampX = (x: number) => Math.max(0.14, Math.min(0.86, x))
 
     async function yarn(toy: SceneToy) {
-      let pos = toy.pos.x
+      // pick up where the ball already rolled to, so a restarted script does not chase where it used to be
+      let pos = toy.pos.x + (rollRef.current[toy.id]?.dx ?? 0)
       let dir = pos > 0.5 ? -1 : 1
       set({ look: toy.pos, curious: 1, inBox: '', zz: false, mood: 'idle' })
       if (reduced) return set({ x: clampX(pos - 0.14), mood: 'happy' })
@@ -278,9 +294,12 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
       set({ look: toy.pos, curious: 0.9, zz: false, mood: 'idle', inBox: '' })
       if (reduced) return set({ x: toy.pos.x, inBox: 'peek', look: null })
       await beat(500)
-      set({ x: toy.pos.x, act: 'trot' })
+      // trot up beside the box, hop onto the rim (wholly above it), then settle in
+      set({ x: clampX(toy.pos.x + (toy.pos.x > 0.5 ? -0.17 : 0.17)), act: 'trot' })
       await beat(760)
-      set({ act: '', inBox: 'up', look: null })
+      set({ act: '', inBox: 'out', look: null })
+      await beat(720)
+      set({ inBox: 'up' })
       for (let n = 0; alive; n++) {
         await beat(900)
         set({ inBox: 'hide' })
@@ -301,12 +320,16 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
     }
 
     const run = !focus ? null : focus.toy === 'yarn' ? yarn : focus.toy === 'feather' ? feather : box
-    if (!focus) set({ look: null, inBox: '', mood: 'idle', zz: false, curious: 0.4, x: HOME })
+    if (focus) clearTaps() // a pending pounce must not fight the new script
+    // a tap on the rug clears the focus itself and steers the cat: do not also send her home
+    if (!focus && !tapped.current) set({ look: null, inBox: '', mood: 'idle', zz: false, curious: 0.4, x: HOME, act: '' })
+    tapped.current = false
     run?.(focus!).catch(() => {})
     return () => {
       alive = false
     }
-  }, [focus?.id, focus?.toy, reduced]) // eslint-disable-line react-hooks/exhaustive-deps
+    // the toy's slot can change when another toy arrives or expires: restart the script from the new place
+  }, [focus?.id, focus?.toy, focus?.pos.x, focus?.pos.y, reduced]) // eslint-disable-line react-hooks/exhaustive-deps
 
   /* The feather wand swings on its own clock; the cat's eyes follow its tip. */
   useEffect(() => {
@@ -372,45 +395,80 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
       if ((e.target as Element).closest('button')) return
       const r = ref.current!.getBoundingClientRect()
       const p = { x: (e.clientX - r.left) / r.width, y: (e.clientY - r.top) / r.height }
+      clearTaps() // a new tap replaces the last pounce instead of racing its leftover beats
+      tapped.current = focusId !== null
       setFocusId(null)
       setPounce(p)
-      setCat((c) => ({ ...c, look: p, curious: 1, inBox: '', zz: false, mood: 'crouch' }))
-      window.setTimeout(() => setCat((c) => ({ ...c, x: Math.max(0.14, Math.min(0.86, p.x - 0.1)), act: reduced ? '' : 'trot', mood: 'idle' })), reduced ? 0 : 240)
-      window.setTimeout(() => setCat((c) => ({ ...c, act: '', mood: 'swat' })), reduced ? 0 : 900)
-      window.setTimeout(() => {
+      setCat((c) => ({ ...c, look: p, curious: 1, inBox: '', zz: false, act: '', mood: 'crouch' }))
+      const at = (ms: number, fn: () => void) => tapTimers.current.push(window.setTimeout(fn, reduced ? 0 : ms))
+      at(240, () => setCat((c) => ({ ...c, x: Math.max(0.14, Math.min(0.86, p.x - 0.1)), act: reduced ? '' : 'trot', mood: 'idle' })))
+      // the trot is three 240 ms strides: land after the last one, not mid-stride
+      at(960, () => setCat((c) => ({ ...c, act: '', mood: 'swat' })))
+      at(1360, () => {
         setCat((c) => ({ ...c, mood: 'happy', look: null }))
         setPounce(null)
-      }, reduced ? 0 : 1300)
+      })
     },
-    [reduced],
+    [reduced, focusId],
   )
 
+  // the cat's place: on the rug, or inside the focused box
+  const inBoxToy = cat.inBox && focus?.toy === 'box' ? focus : null
+  // Leaving a box, she first climbs onto the rim (all of her above it) and only then steps down to the rug, so her
+  // body is never drawn below the box floor or flipped in front of the box wall mid-move.
+  const [held, setHeld] = useState<string | null>(null)
+  const [lastBox, setLastBox] = useState<string | null>(null)
+  if ((inBoxToy?.id ?? null) !== lastBox) {
+    setLastBox(inBoxToy?.id ?? null)
+    setHeld(!inBoxToy && lastBox && !reduced && toys.some((x) => x.id === lastBox) ? lastBox : null)
+  }
+  useEffect(() => {
+    if (!held) return
+    const id = window.setTimeout(() => setHeld(null), 440)
+    return () => window.clearTimeout(id)
+  }, [held])
+  const boxedId = inBoxToy?.id ?? held
+  const boxed = boxedId ? (toys.find((x) => x.id === boxedId) ?? null) : null
+  const pose = inBoxToy ? cat.inBox : 'out'
+
+  // depth: whatever stands nearer the viewer (lower on the floor) is drawn in front
+  const depth = (y: number) => Math.round(y * 1000)
+  let catX = cat.x
+  let catTop = FLOOR * size.h - catH * 0.95
+  let catScale = 1
+  let catZ = depth(FLOOR)
+  let clip: string | undefined
+  if (boxed) {
+    const bh = boxW * (100 / 120)
+    const floor = boxed.pos.y * size.h
+    const rim = floor - bh * 0.54
+    catScale = 0.8
+    const h = catH * catScale
+    catX = boxed.pos.x // follow the box itself, even if it moves to another slot
+    catTop = rim - h * (pose === 'hide' ? 0.22 : pose === 'peek' ? 0.4 : pose === 'up' ? 0.52 : 1.02)
+    // Hopping in she climbs up the front of the box, so she is drawn in front of its wall and nothing is cut; she
+    // only goes behind the wall once she is wholly above the rim, so the switch never shows
+    const climbing = !!inBoxToy && pose === 'out'
+    catZ = depth(boxed.pos.y) + (climbing ? 1 : -1)
+    if (!climbing) {
+      // The box floor hides what is below it, and only inside the box. The line is fixed in the scene, not on the
+      // moving cat, so it stays right while she rises, sinks or shrinks.
+      const l = (boxed.pos.x * size.w - boxW / 2).toFixed(1)
+      const r = (boxed.pos.x * size.w + boxW / 2).toFixed(1)
+      const f = (floor - bh * 0.06).toFixed(1)
+      clip = `polygon(0 0, 100% 0, 100% 100%, ${r}px 100%, ${r}px ${f}px, ${l}px ${f}px, ${l}px 100%, 0 100%)`
+    }
+  }
+
   // where the cat looks: at the toy it plays with, else at your pointer
-  const headX = cat.x * size.w
-  const headY = FLOOR * size.h - catH * 0.7
+  const headX = catX * size.w
+  const headY = catTop + catH * catScale * 0.25
   const gaze = cat.look
     ? {
         x: Math.max(-1, Math.min(1, (cat.look.x * size.w - headX) / (size.w * 0.3))),
         y: Math.max(-1, Math.min(1, (cat.look.y * size.h - headY) / (size.h * 0.45))),
       }
     : pointerGaze
-
-  // the cat's place: on the rug, or inside the focused box
-  const inBoxToy = cat.inBox && focus?.toy === 'box' ? focus : null
-  let catTop = FLOOR * size.h - catH * 0.95
-  let catScale = 1
-  // inside a box: how far below the cat's top edge the box floor is; nothing of the cat shows beneath it
-  let floorFromTop: number | null = null
-  if (inBoxToy) {
-    const bh = boxW * (100 / 120)
-    const rim = inBoxToy.pos.y * size.h - bh * 0.94 + bh * 0.4
-    catScale = 0.8
-    const h = catH * catScale
-    catTop = rim - h * (cat.inBox === 'hide' ? 0.22 : cat.inBox === 'peek' ? 0.4 : 0.52)
-    // Cut the cat at the box floor, measured from the cat's own top edge, so the cut is right whatever height the
-    // cat is drawn at (her paws, body and shadow never poke out under the box)
-    floorFromTop = Math.max(0, inBoxToy.pos.y * size.h - bh * 0.06 - catTop)
-  }
 
   const label = fill(coat === 'tuxie' ? t.sceneLabelNight : t.sceneLabel, { n: toys.filter((x) => !x.preview).length })
 
@@ -442,40 +500,40 @@ function Scene({ toys, totals, reduced, now, newest }: { toys: SceneToy[]; total
         {fine ? t.cursorHint : t.tapHint}
       </p>
 
-      {toys.map((toy) => (
-        <SceneItem
-          key={toy.id}
-          toy={toy}
-          size={size}
-          boxW={boxW}
-          now={now}
-          focused={toy.id === focus?.id}
-          catInside={!!inBoxToy && inBoxToy.id === toy.id}
-          roll={roll[toy.id]}
-          wandRef={toy.id === focus?.id && toy.toy === 'feather' ? wandRef : undefined}
-          onPick={() => setFocusId(toy.id)}
-        />
-      ))}
+      {measured &&
+        toys.map((toy) => (
+          <SceneItem
+            key={toy.id}
+            toy={toy}
+            size={size}
+            boxW={boxW}
+            now={now}
+            z={depth(toy.pos.y)}
+            focused={toy.id === focus?.id || toy.id === held}
+            catInside={boxed?.id === toy.id}
+            roll={roll[toy.id]}
+            wandRef={toy.id === focus?.id && toy.toy === 'feather' ? wandRef : undefined}
+            onPick={() => setFocusId(toy.id)}
+          />
+        ))}
 
-      <div
-        className={`scene__cat ${cat.act ? `is-${cat.act}` : ''} ${inBoxToy ? 'is-boxed' : ''}`}
-        style={{
-          width: catW * catScale,
-          left: cat.x * size.w - (catW * catScale) / 2,
-          top: catTop,
-          zIndex: inBoxToy ? 4 : 6,
-          clipPath: floorFromTop !== null ? `inset(-50% -50% calc(100% - ${floorFromTop.toFixed(1)}px) -50%)` : undefined,
-        }}
-      >
-        <div className="scene__cat-body">
-          <TortieCat ref={catRef} gaze={gaze} curious={cat.curious} mood={cat.mood} coat={coat} alive={!reduced} label={undefined} />
+      {measured && (
+        /* Moves on the compositor: x and y on separate layers so each keeps its own timing */
+        <div className="scene__catlayer" style={{ zIndex: catZ, clipPath: clip }}>
+          <div className={`scene__cat ${cat.act ? `is-${cat.act}` : ''}`} style={{ width: catW, transform: `translate3d(${(catX * size.w - catW / 2).toFixed(1)}px, 0, 0)` }}>
+            <div className="scene__cat-y" style={{ transform: `translate3d(0, ${catTop.toFixed(1)}px, 0) scale(${catScale})` }}>
+              <div className="scene__cat-body">
+                <TortieCat ref={catRef} gaze={gaze} curious={cat.curious} mood={cat.mood} coat={coat} alive={!reduced} label={undefined} />
+              </div>
+              {cat.zz && (
+                <span className="scene__zz" aria-hidden="true">
+                  z<span>z</span>
+                </span>
+              )}
+            </div>
+          </div>
         </div>
-        {cat.zz && (
-          <span className="scene__zz" aria-hidden="true">
-            z<span>z</span>
-          </span>
-        )}
-      </div>
+      )}
 
       {pounce && <span className="scene__ping" style={{ left: pounce.x * size.w, top: pounce.y * size.h }} aria-hidden="true" />}
       {fine && (
@@ -492,6 +550,7 @@ function SceneItem({
   size,
   boxW,
   now,
+  z,
   focused,
   catInside,
   roll,
@@ -502,6 +561,7 @@ function SceneItem({
   size: { w: number; h: number }
   boxW: number
   now: number
+  z: number
   focused: boolean
   catInside: boolean
   roll?: { dx: number; spin: number }
@@ -514,7 +574,6 @@ function SceneItem({
   const floor = toy.pos.y * size.h
   const tag = toy.preview ? t.previewTag : toy.gift ? `@${toy.gift.giver.login} · ${fill(t.left, { time: leftWords(hoursLeft(toy.gift, now)) })}` : ''
   const name = toy.gift ? `${rule.label}, ${fill(t.from, { login: toy.gift.giver.login })}, ${fill(t.left, { time: leftWords(hoursLeft(toy.gift, now)) })}` : `${rule.label} (${t.previewTag})`
-  const z = Math.round(toy.pos.y * 10)
 
   if (toy.toy === 'feather' && focused) {
     const wx = WAND_X * size.w
@@ -542,14 +601,14 @@ function SceneItem({
     return (
       <>
         {catInside && (
-          <div className="scene__boxback" style={{ ...style, zIndex: 3 }} aria-hidden="true">
+          <div className="scene__boxback" style={{ ...style, zIndex: z - 2 }} aria-hidden="true">
             <CardboardBox part="back" />
           </div>
         )}
         <button
           type="button"
           className={`scene__toy scene__toy--box ${toy.preview ? 'is-preview' : ''} ${focused ? 'is-focus' : ''}`}
-          style={{ ...style, zIndex: catInside ? 5 : z }}
+          style={{ ...style, zIndex: z }}
           onClick={onPick}
           aria-label={name}
         >
@@ -565,7 +624,7 @@ function SceneItem({
     <button
       type="button"
       className={`scene__toy scene__toy--${toy.toy} ${toy.preview ? 'is-preview' : ''} ${focused ? 'is-focus' : ''}`}
-      style={{ left: x - w / 2, top: floor - w * 0.92, width: w, zIndex: focused ? 7 : z }}
+      style={{ left: x - w / 2, top: floor - w * 0.92, width: w, zIndex: z }}
       onClick={onPick}
       aria-label={name}
     >
