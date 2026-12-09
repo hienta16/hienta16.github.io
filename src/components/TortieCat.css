@@ -7,11 +7,19 @@
   height: 100%;
   overflow: visible;
 }
-.tortie__head,
 .tortie__face,
 .tortie__pupil,
 .tortie__ear {
   transition: transform 260ms var(--ease-out);
+}
+/* Mood poses use `translate` / `scale`; the transitions live on the base state so leaving a pose eases back too,
+   and a pose never drops the head's `transform` transition (the gaze turn) */
+.tortie__head {
+  transition: transform 260ms var(--ease-out), translate 260ms var(--ease-out);
+}
+.tortie__body {
+  transform-origin: 50% 100%;
+  transition: scale 220ms var(--ease-out);
 }
 .tortie__lid {
   transform-box: fill-box;
@@ -88,24 +96,22 @@
 }
 .tortie--bow .tortie__head {
   translate: 0 14px;
-  transition: translate 500ms var(--ease-out);
+  transition: transform 260ms var(--ease-out), translate 500ms var(--ease-out);
 }
 
 .tortie--crouch .tortie__body {
   scale: 1.04 0.92;
-  transform-origin: 50% 100%;
-  transition: scale 220ms var(--ease-out);
 }
 .tortie--crouch .tortie__head {
   translate: 0 18px;
-  transition: translate 220ms var(--ease-out);
+  transition: transform 260ms var(--ease-out), translate 220ms var(--ease-out);
 }
 .tortie--sleep.is-alive .tortie__body {
   animation-duration: 6.4s;
 }
 .tortie--sleep .tortie__head {
   translate: 0 10px;
-  transition: translate 900ms var(--ease-out);
+  transition: transform 260ms var(--ease-out), translate 900ms var(--ease-out);
 }
 
 /* Costume change: when the theme swaps the coat, a quick squash-and-stretch with a blink (the lids close in JS). */
@@ -141,7 +147,8 @@
   .tortie--bob .tortie__head {
     animation: none;
   }
-  .tortie__head,
+  .tortie .tortie__head,
+  .tortie .tortie__body,
   .tortie__face,
   .tortie__pupil,
   .tortie__ear {
