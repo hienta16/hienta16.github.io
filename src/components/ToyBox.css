@@ -1,12 +1,11 @@
 .toybox__head {
   display: grid;
-  grid-template-columns: minmax(0, 6fr) minmax(0, 5fr);
-  gap: 16px 64px;
-  align-items: end;
+  gap: 12px;
+  justify-items: start;
 }
 .toybox__line {
-  max-width: 44ch;
-  font-size: clamp(18px, 1.5vw, 21px);
+  max-width: 68ch;
+  font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.45;
   font-weight: 500;
   text-wrap: pretty;
@@ -22,10 +21,10 @@
 }
 .toybox__grid {
   display: grid;
-  grid-template-columns: minmax(0, 7fr) minmax(300px, 4fr);
-  gap: clamp(20px, 2.6vw, 40px);
-  margin-top: clamp(32px, 4vw, 56px);
-  align-items: start;
+  grid-template-columns: minmax(0, 3fr) minmax(0, 2fr);
+  gap: clamp(16px, 2vw, 28px);
+  margin-top: clamp(24px, 3vw, 40px);
+  align-items: stretch;
 }
 
 /* ───────── The scene: a room, a rug, a cat ───────── */
@@ -348,21 +347,56 @@
   height: auto;
 }
 
-/* ───────── The gift panel ───────── */
+/* ───────── The gift panel: counts, the three toys, the button, the small print ───────── */
 .toybox__panel {
-  padding: clamp(20px, 2.2vw, 28px);
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+  padding: clamp(16px, 1.6vw, 22px);
   border-radius: 28px;
   background: var(--cream);
+}
+.toybox__counts {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 8px;
+  margin: 0;
+}
+.toybox__counts div {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  padding: 8px 14px;
+  border-radius: 14px;
+  background: var(--pale);
+}
+.toybox__counts dt {
+  font-family: var(--display);
+  font-weight: 700;
+  font-stretch: 80%;
+  font-size: 12px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-2);
+}
+.toybox__counts dd {
+  margin: 0;
+  font-family: var(--display);
+  font-weight: 850;
+  font-size: 28px;
+  line-height: 1;
+  font-variant-numeric: tabular-nums;
 }
 .gifts {
   margin: 0;
   padding: 0;
   border: 0;
   display: grid;
-  gap: 10px;
+  gap: 8px;
 }
 .gifts__legend {
-  margin-bottom: 12px;
+  margin-bottom: 8px;
   font-family: var(--display);
   font-weight: 700;
   font-stretch: 80%;
@@ -374,12 +408,12 @@
 .gift {
   position: relative;
   display: grid;
-  grid-template-columns: 56px 1fr;
+  grid-template-columns: 44px 1fr;
   align-items: center;
-  gap: 14px;
-  padding: 10px 14px 10px 10px;
+  gap: 12px;
+  padding: 7px 12px 7px 9px;
   border: 2px solid transparent;
-  border-radius: 18px;
+  border-radius: 16px;
   background: var(--pale);
   cursor: pointer;
   transition: border-color 140ms linear, background-color 140ms linear;
@@ -402,7 +436,7 @@
   outline-offset: 3px;
 }
 .gift__art svg {
-  width: 56px;
+  width: 44px;
   height: auto;
 }
 .gift__name {
@@ -410,62 +444,38 @@
   font-family: var(--display);
   font-weight: 800;
   font-stretch: 92%;
-  font-size: 19px;
+  font-size: 17px;
   line-height: 1.15;
 }
 .gift__meta {
   display: block;
-  margin-top: 3px;
+  margin-top: 2px;
   color: var(--ink-2);
-  font-size: 14px;
-  line-height: 1.35;
+  font-size: 13.5px;
+  line-height: 1.3;
 }
 .toybox__give {
   width: 100%;
+  min-height: 46px;
   justify-content: center;
-  margin-top: 16px;
   background: var(--orange);
   color: var(--ink);
   border-color: var(--ink);
 }
-.toybox__status {
-  min-height: 1.5em;
-  margin-top: 10px;
-  font-size: 14px;
-  line-height: 1.45;
-  color: var(--ink-2);
+.toybox__status:empty {
+  display: none;
 }
-.toybox__counts {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 12px;
-  margin: 14px 0 0;
-  padding-top: 14px;
-  border-top: 1.5px solid rgba(34, 36, 58, 0.15);
-}
-.toybox__counts dt {
-  font-family: var(--display);
-  font-weight: 700;
-  font-stretch: 80%;
-  font-size: 12px;
-  letter-spacing: 0.06em;
-  text-transform: uppercase;
-  color: var(--ink-2);
-}
-.toybox__counts dd {
-  margin: 2px 0 0;
-  font-family: var(--display);
-  font-weight: 850;
-  font-size: 40px;
-  line-height: 1;
-}
+.toybox__status,
 .toybox__empty {
-  margin-top: 8px;
+  margin-top: -6px;
   font-size: 14px;
+  line-height: 1.4;
   color: var(--ink-2);
 }
 .toybox__how {
-  margin-top: 16px;
+  margin-top: auto;
+  padding-top: 10px;
+  border-top: 1.5px solid rgba(34, 36, 58, 0.15);
   font-size: 14px;
   line-height: 1.5;
 }
@@ -487,7 +497,6 @@
 }
 
 @media (max-width: 999px) {
-  .toybox__head,
   .toybox__grid {
     grid-template-columns: 1fr;
   }
@@ -505,14 +514,15 @@
     top: 12%;
   }
 }
-/* Desktop: the heading and the whole scene share one screen under the fixed header. Everything vertical is sized from
-   the viewport height; the scene keeps its 16:11 shape and only gets narrower when the screen is short. */
-@media (min-width: 1000px) and (min-height: 560px) {
+/* Desktop: the whole section, heading to panel bottom, fits one screen under the fixed header. The row height comes
+   from the viewport height; the scene keeps its 16:11 shape, so a short screen narrows it and the panel takes the rest. */
+@media (min-width: 1000px) and (min-height: 600px) {
   .toybox {
-    --tb-pad: clamp(16px, 3.4svh, 44px);
-    --tb-title: clamp(40px, min(7vw, 9.5svh), 108px);
-    --tb-gap: clamp(12px, 2.4svh, 32px);
-    --tb-head: 132px; /* the heading row: the 3-4 line blurb is its tallest part */
+    --tb-pad: clamp(20px, 3.6svh, 48px);
+    --tb-title: clamp(44px, min(6vw, 8.6svh), 96px);
+    --tb-head: calc(0.88 * var(--tb-title) + 12px + 2 * 1.45 * 19px);
+    --tb-gap: clamp(16px, 2.6svh, 32px);
+    --tb-row: min(calc(100svh - var(--header-h) - 2 * var(--tb-pad) - var(--tb-head) - var(--tb-gap)), min(100vw - 2 * var(--gutter), var(--measure)) * 0.6 * 11 / 16);
   }
   .toybox .section {
     padding-block: var(--tb-pad);
@@ -522,16 +532,23 @@
   }
   .toybox__grid {
     margin-top: var(--tb-gap);
+    grid-template-columns: auto minmax(340px, 1fr);
   }
   .toybox .scene {
-    /* viewport - header - section padding - heading row - gap */
-    width: min(100%, calc((100svh - var(--header-h) - 2 * var(--tb-pad) - var(--tb-gap) - var(--tb-head)) * 16 / 11));
+    height: var(--tb-row);
+    width: auto;
   }
 }
-
-@media (min-width: 1200px) and (min-height: 560px) {
-  .toybox {
-    --tb-head: 96px;
+/* Narrow desktops: the panel sets the row and the room stretches to it, so both edges still line up. */
+@media (min-width: 1000px) and (max-width: 1199px) and (min-height: 600px) {
+  .toybox__grid {
+    grid-template-columns: minmax(0, 3fr) minmax(320px, 2fr);
+  }
+  .toybox .scene {
+    width: 100%;
+    height: auto;
+    min-height: var(--tb-row);
+    aspect-ratio: auto;
   }
 }
 

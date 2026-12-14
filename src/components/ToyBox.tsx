@@ -119,6 +119,16 @@ export function ToyBox() {
           <Scene toys={sceneToys} totals={state.totals} reduced={reduced} now={now} newest={preview?.id ?? sceneToys.at(-1)?.id ?? null} />
 
           <div className="toybox__panel">
+            <dl className="toybox__counts">
+              <div>
+                <dt>{t.inBox}</dt>
+                <dd>{persisted.length}</dd>
+              </div>
+              <div>
+                <dt>{t.given}</dt>
+                <dd>{state.giftsTotal}</dd>
+              </div>
+            </dl>
             <fieldset className="gifts">
               <legend className="gifts__legend">{t.pick}</legend>
               {TOY_KEYS.map((key) => {
@@ -147,16 +157,6 @@ export function ToyBox() {
               {statusLine}
             </p>
 
-            <dl className="toybox__counts">
-              <div>
-                <dt>{t.inBox}</dt>
-                <dd>{persisted.length}</dd>
-              </div>
-              <div>
-                <dt>{t.given}</dt>
-                <dd>{state.giftsTotal}</dd>
-              </div>
-            </dl>
             {persisted.length === 0 && <p className="toybox__empty">{hub.toys_live ? t.empty : t.emptyNotLive}</p>}
 
             <details className="toybox__how">

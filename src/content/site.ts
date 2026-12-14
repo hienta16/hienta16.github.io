@@ -139,9 +139,9 @@ export const copy = {
   },
   toys: {
     title: "The cat's toy box",
-    line: 'Leave a toy for my tortoiseshell. Real gifts travel through a GitHub issue, and Python checks every one before the cat gets it.',
+    line: 'Leave a toy for my tortoiseshell. Real gifts travel through a GitHub issue, and Python checks each one first.',
     /** after dark, the black-and-white cat keeps the box */
-    lineNight: 'Leave a toy for my black-and-white cat. Real gifts travel through a GitHub issue, and Python checks every one before the cat gets it.',
+    lineNight: 'Leave a toy for my black-and-white cat. Real gifts travel through a GitHub issue, and Python checks each one first.',
     pick: 'Pick a toy',
     stays: 'Stays {time}',
     give: 'Give to cat',

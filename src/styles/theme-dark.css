@@ -147,7 +147,10 @@
 :root[data-theme='dark'] .gift:has(input:focus-visible) {
   outline-color: var(--pink);
 }
-:root[data-theme='dark'] .toybox__counts {
+:root[data-theme='dark'] .toybox__counts div {
+  background: var(--midnight-3);
+}
+:root[data-theme='dark'] .toybox__how {
   border-top-color: rgba(255, 249, 244, 0.15);
 }
 
