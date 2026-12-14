@@ -216,7 +216,7 @@
   --focus: var(--cream);
 }
 .sheet::backdrop {
-  background: rgba(34, 36, 58, 0.6);
+  background: rgba(13, 12, 8, 0.6);
 }
 .sheet[open] {
   animation: sheet-in 360ms var(--ease-out);

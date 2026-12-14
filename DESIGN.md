@@ -7,7 +7,7 @@ colors:
   blue: "#2463F6"
   orange: "#FF7029"
   pale: "#FFE5EE"
-  ink: "#22243A"
+  ink: "#0D0C08"
   white: "#FFFFFF"
   ink-2: "#4E4F63"
   ink-3: "#2C2F4A"
@@ -296,10 +296,10 @@ Six owner-pinned colours (Electric Baby Pop), declared in `src/styles/base.css` 
 - **Baby Pink** (`--pink` #F49CB6): the tape (header, About's closing strip, the year's month tape), the toy-box field, the room's rug, past beat steps, the streak meter, icons in the activity rows, level 3. On ink it may be text (the year's "contributions" label, 7.4:1).
 - **Vivid Orange** (`--orange` #FF7029): see the Orange Energy Rule. Also level 4 (the busiest days).
 - **Electric Blue** (`--blue` #2463F6): the hero avatar disc, the beat field, the weekly-rhythm bars, the hero's second line (display, 19-24px, on cream), the sleeping "z z" in the toy room. Text on blue is white (5.0:1).
-- **Dark Ink** (`--ink` #22243A): all text on light fields, the GitHub field, shield keys, ink buttons, the shelf, toy tags, the wand string, the phone section sheet.
+- **Dark Ink** (`--ink` #0D0C08): all text on light fields, the GitHub field, shield keys, ink buttons, the shelf, toy tags, the wand string, the phone section sheet.
 
 ### Supporting
-- **Secondary text:** `--ink-2` #4E4F63 on cream (7.7:1), #46384A on pale, #33283C on pink, `--night-2` #C9CAD8 on ink (9.6:1). Each field sets its own `--fg-2`.
+- **Secondary text:** `--ink-2` #4E4F63 on cream (7.7:1), #46384A on pale, #33283C on pink, `--night-2` #C9CAD8 on ink (12.0:1). Each field sets its own `--fg-2`.
 - **Raised Ink** (`--ink-3` #2C2F4A): the four GitHub cards and the year's floor slab.
 - **Contribution levels** (`LEVEL_COLORS` in `src/lib/stats.ts`, `LEVEL_TOP` in `theme.py`): level 0 #383B5C (an empty day, a quiet step up from ink), then #FFE5EE, #F9C2D3, #F49CB6, #FF7029. Front and side faces are the top colour mixed toward ink by 22% and 42% (`iso.py`).
 - **Tortoiseshell** (`TORTIE` in `TortieCat.tsx`): base #221B1F, lit #3B3034, rust #9A4220, ginger #D2672A, tan #D9A06A, peach #EDBE97, ear #B98683, yellow-green iris #F3F0A6 / #D7DC72 / #A3AD3D. These belong to the cat and the ruler cat only.

@@ -24,7 +24,7 @@ export function RulerCat({ pose, coat = 'tortie' }: { pose: RulerPose; coat?: Co
   const ink = tux ? TUXIE.black : TORTIE.base
   const eye = tux ? TUXIE.iris : TORTIE.iris
   const muzzle = tux ? TUXIE.whiteLit : TORTIE.peach
-  const outline = tux ? { stroke: '#22243A', strokeWidth: 0.9, strokeOpacity: 0.35 } : {}
+  const outline = tux ? { stroke: '#0D0C08', strokeWidth: 0.9, strokeOpacity: 0.35 } : {}
   return (
     <svg viewBox="0 0 76 46" className={`rcat rcat--${pose} rcat--${coat}`} aria-hidden="true" focusable="false">
       {moving && (
@@ -86,7 +86,7 @@ export function RulerCat({ pose, coat = 'tortie' }: { pose: RulerPose; coat?: Co
           </g>
           {pose === 'play' && (
             <g className="rcat__yarn">
-              <circle cx="66" cy="38" r="6" fill="#FF7029" stroke="#22243A" strokeWidth="1" />
+              <circle cx="66" cy="38" r="6" fill="#FF7029" stroke="#0D0C08" strokeWidth="1" />
               <path d="M61 36.5c3 2 7 2 10-1M61.5 40.5c3-2 6-2 9 0" fill="none" stroke="#B9440F" strokeWidth="1" />
             </g>
           )}
@@ -160,7 +160,7 @@ export function YarnBall({ color = 'pink', className = '' }: { color?: YarnColor
           <circle cx="50" cy="52" r="33" />
         </clipPath>
       </defs>
-      <ellipse cx="52" cy="89" rx="30" ry="6" fill="#22243A" opacity=".18" />
+      <ellipse cx="52" cy="89" rx="30" ry="6" fill="#0D0C08" opacity=".18" />
       <path d="M74 74c8 6 14 10 22 9" fill="none" stroke={c.deep} strokeWidth="3" strokeLinecap="round" />
       <circle cx="50" cy="52" r="33" fill={`url(#${id}-s)`} />
       <g clipPath={`url(#${id}-c)`} fill="none" strokeLinecap="round">
@@ -188,9 +188,9 @@ export function Feather({ className = '' }: { className?: string }) {
           <stop offset="1" stopColor={c.lit} />
         </linearGradient>
       </defs>
-      <ellipse cx="50" cy="93" rx="20" ry="4" fill="#22243A" opacity=".14" />
-      <path d="M50 4v14" stroke="#22243A" strokeWidth="2" strokeLinecap="round" />
-      <circle cx="50" cy="19" r="4" fill="#22243A" />
+      <ellipse cx="50" cy="93" rx="20" ry="4" fill="#0D0C08" opacity=".14" />
+      <path d="M50 4v14" stroke="#0D0C08" strokeWidth="2" strokeLinecap="round" />
+      <circle cx="50" cy="19" r="4" fill="#0D0C08" />
       <path d="M50 22c-14 8-24 30-20 52 2 8 6 12 10 14 2-22 6-44 10-66z" fill={c.deep} opacity=".55" transform="rotate(-14 50 22)" />
       <path d="M50 22c14 10 22 32 16 54-2 8-8 12-12 14-2-22-4-46-4-68z" fill={`url(#${id}-g)`} />
       <path d="M50 22c-12 10-18 32-14 54 2 8 8 12 14 14V22z" fill={`url(#${id}-g)`} />
@@ -227,7 +227,7 @@ export function CardboardBox({ part = 'whole', className = '' }: { part?: 'whole
       </defs>
       {back && (
         <g>
-          <ellipse cx="62" cy="94" rx="54" ry="6" fill="#22243A" opacity=".18" />
+          <ellipse cx="62" cy="94" rx="54" ry="6" fill="#0D0C08" opacity=".18" />
           {/* back flap, leaning away */}
           <path d="M18 40L30 20H96L104 40Z" fill={c.side} />
           <path d="M18 40H104L112 34V40Z" fill={c.side} opacity=".6" />
