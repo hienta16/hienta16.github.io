@@ -278,7 +278,7 @@ export const TortieCat = forwardRef<HTMLDivElement, Props>(function TortieCat(
         </defs>
 
         {/* contact shadow */}
-        <ellipse cx="160" cy="364" rx="118" ry="13" fill="#0D0C08" opacity=".28" filter={`url(#${id('blur6')})`} />
+        <ellipse cx="160" cy="364" rx="118" ry="13" fill="#22243A" opacity=".28" filter={`url(#${id('blur6')})`} />
 
         <g className="tortie__swap">
           {/* tail */}

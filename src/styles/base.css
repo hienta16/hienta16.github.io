@@ -8,11 +8,11 @@
   --blue: #2463f6;
   --orange: #ff7029;
   --pale: #ffe5ee;
-  --ink: #0d0c08;
+  --ink: #22243a;
   --white: #ffffff;
   --ink-2: #4e4f63; /* secondary text on light fields, 7.7:1 on cream */
   --ink-3: #2c2f4a; /* a step up from ink, for surfaces on the ink field */
-  --night-2: #c9cad8; /* secondary text on ink, 12.0:1 */
+  --night-2: #c9cad8; /* secondary text on ink, 9.6:1 */
 
   --display: 'Anybody Variable', 'Arial Narrow', sans-serif;
   --text: 'Be Vietnam Pro', 'Segoe UI', system-ui, sans-serif;
@@ -143,25 +143,25 @@ a {
   --bg: var(--cream);
   --fg: var(--ink);
   --fg-2: var(--ink-2);
-  --rule: rgba(13, 12, 8, 0.18);
+  --rule: rgba(34, 36, 58, 0.18);
 }
 .field--pale {
   --bg: var(--pale);
   --fg: var(--ink);
   --fg-2: #46384a;
-  --rule: rgba(13, 12, 8, 0.2);
+  --rule: rgba(34, 36, 58, 0.2);
 }
 .field--pink {
   --bg: var(--pink);
   --fg: var(--ink);
   --fg-2: #33283c;
-  --rule: rgba(13, 12, 8, 0.28);
+  --rule: rgba(34, 36, 58, 0.28);
 }
 .field--orange {
   --bg: var(--orange);
   --fg: var(--ink);
   --fg-2: var(--ink);
-  --rule: rgba(13, 12, 8, 0.32);
+  --rule: rgba(34, 36, 58, 0.32);
 }
 /* Electric Blue: the beat. White text on blue is 5.0:1. */
 .field--blue {

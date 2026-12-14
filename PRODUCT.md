@@ -61,7 +61,7 @@ show with a backstage, so the method (sources, definitions, caveats) is part of 
 - Name on the site: **Hien Ta** ("Hi, I'm Hien Ta!"); GitHub display name "Hien Minh Ta". The name is never the giant headline.
 - Concept name: **Catwalk of Curiosity** (Data Runway + Backstage Pass), pinned by the owner.
 - Palette **Electric Baby Pop**, pinned: Warm Cream #FFF9F4, Baby Pink #F49CB6, Electric Blue #2463F6, Vivid Orange
-  #FF7029, Pale Pink #FFE5EE, Dark Ink #0D0C08.
+  #FF7029, Pale Pink #FFE5EE, Dark Ink #22243A.
 - Primary identity: **Data Analyst** (never "aspiring", no ROLE badge). Supporting identity, as metaphors for data
   work only: cats (observation), music (pattern), dance (rhythm, iteration), fashion (presentation, storytelling).
 - The cat is the owner's **tortoiseshell** (photo supplied 23/11/2026): mottled black, rust and ginger coat, big round
