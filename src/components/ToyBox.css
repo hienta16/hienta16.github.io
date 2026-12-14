@@ -505,6 +505,36 @@
     top: 12%;
   }
 }
+/* Desktop: the heading and the whole scene share one screen under the fixed header. Everything vertical is sized from
+   the viewport height; the scene keeps its 16:11 shape and only gets narrower when the screen is short. */
+@media (min-width: 1000px) and (min-height: 560px) {
+  .toybox {
+    --tb-pad: clamp(16px, 3.4svh, 44px);
+    --tb-title: clamp(40px, min(7vw, 9.5svh), 108px);
+    --tb-gap: clamp(12px, 2.4svh, 32px);
+    --tb-head: 132px; /* the heading row: the 3-4 line blurb is its tallest part */
+  }
+  .toybox .section {
+    padding-block: var(--tb-pad);
+  }
+  .toybox .title {
+    font-size: var(--tb-title);
+  }
+  .toybox__grid {
+    margin-top: var(--tb-gap);
+  }
+  .toybox .scene {
+    /* viewport - header - section padding - heading row - gap */
+    width: min(100%, calc((100svh - var(--header-h) - 2 * var(--tb-pad) - var(--tb-gap) - var(--tb-head)) * 16 / 11));
+  }
+}
+
+@media (min-width: 1200px) and (min-height: 560px) {
+  .toybox {
+    --tb-head: 96px;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .scene__cat,
   .scene__cat-y,
