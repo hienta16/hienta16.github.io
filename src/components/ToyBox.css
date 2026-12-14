@@ -4,7 +4,7 @@
   justify-items: start;
 }
 .toybox__line {
-  max-width: 68ch;
+  max-width: none;
   font-size: clamp(17px, 1.3vw, 19px);
   line-height: 1.45;
   font-weight: 500;
@@ -520,7 +520,7 @@
   .toybox {
     --tb-pad: clamp(20px, 3.6svh, 48px);
     --tb-title: clamp(44px, min(6vw, 8.6svh), 96px);
-    --tb-head: calc(0.88 * var(--tb-title) + 12px + 2 * 1.45 * 19px);
+    --tb-head: calc(0.88 * var(--tb-title) + 12px + 1.45 * 19px);
     --tb-gap: clamp(16px, 2.6svh, 32px);
     --tb-row: min(calc(100svh - var(--header-h) - 2 * var(--tb-pad) - var(--tb-head) - var(--tb-gap)), min(100vw - 2 * var(--gutter), var(--measure)) * 0.6 * 11 / 16);
   }
@@ -529,6 +529,9 @@
   }
   .toybox .title {
     font-size: var(--tb-title);
+  }
+  .toybox__line {
+    white-space: nowrap;
   }
   .toybox__grid {
     margin-top: var(--tb-gap);
