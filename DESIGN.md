@@ -10,7 +10,7 @@ colors:
   ink: "#0D0C08"
   white: "#FFFFFF"
   ink-2: "#4E4F63"
-  ink-3: "#211F3D"
+  ink-3: "#48435C"
   night-2: "#C9CAD8"
   pale-fg-2: "#46384A"
   pink-fg-2: "#33283C"
@@ -300,7 +300,7 @@ Six owner-pinned colours (Electric Baby Pop), declared in `src/styles/base.css` 
 
 ### Supporting
 - **Secondary text:** `--ink-2` #4E4F63 on cream (7.7:1), #46384A on pale, #33283C on pink, `--night-2` #C9CAD8 on ink (12.0:1). Each field sets its own `--fg-2`.
-- **Raised Ink** (`--ink-3` #211F3D): the four GitHub cards and the year's floor slab.
+- **Raised Ink** (`--ink-3` #48435C): the four GitHub cards and the year's floor slab.
 - **Contribution levels** (`LEVEL_COLORS` in `src/lib/stats.ts`, `LEVEL_TOP` in `theme.py`): level 0 #383B5C (an empty day, a quiet step up from ink), then #FFE5EE, #F9C2D3, #F49CB6, #FF7029. Front and side faces are the top colour mixed toward ink by 22% and 42% (`iso.py`).
 - **Tortoiseshell** (`TORTIE` in `TortieCat.tsx`): base #221B1F, lit #3B3034, rust #9A4220, ginger #D2672A, tan #D9A06A, peach #EDBE97, ear #B98683, yellow-green iris #F3F0A6 / #D7DC72 / #A3AD3D. These belong to the cat and the ruler cat only.
 - **Toys** (`TOY_COLORS` in `Cat.tsx`): yarn in pink or blue with a deeper and a lighter strand tone, the feather in orange, the box in kraft browns.
